@@ -1,4 +1,4 @@
-import { Mail, Phone, Linkedin, ArrowUpRight } from "lucide-react"
+import { Mail, Phone, Linkedin, MapPin, ArrowUpRight } from "lucide-react"
 
 const LINKS = [
   {
@@ -24,52 +24,76 @@ const LINKS = [
 
 export function Contact() {
   return (
-    <section id="contact" className="scroll-mt-24 px-6 py-24 lg:py-32 bg-card/30">
-      <div className="mx-auto max-w-3xl">
-        <div className="flex items-center gap-4 mb-12">
-          <span className="font-mono text-sm text-primary">05</span>
-          <h2 className="text-sm font-medium uppercase tracking-widest text-foreground">
+    <section id="contact" className="relative scroll-mt-24 px-6 py-24 lg:py-32">
+      <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,#1e293b_50%,transparent)]" />
+
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-4 text-center">
+          <span className="inline-block rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary">
             Contact
-          </h2>
-          <div className="h-px flex-1 bg-border" />
+          </span>
         </div>
+        <h2 className="text-center text-3xl font-bold text-foreground sm:text-4xl text-balance">
+          Travaillons ensemble
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-center text-base text-muted-foreground">
+          {"Vous avez un projet data, une opportunite, ou simplement envie d'echanger ? Je suis toujours ouvert a la discussion."}
+        </p>
 
-        <div className="mb-10">
-          <h3 className="text-2xl font-bold text-foreground lg:text-3xl text-balance">
-            {"Travaillons ensemble."}
-          </h3>
-          <p className="mt-3 text-muted-foreground leading-relaxed max-w-md">
-            {"Vous avez un projet data, une opportunite, ou simplement envie d'echanger ? Je suis toujours ouvert a la discussion."}
-          </p>
-        </div>
+        <div className="mx-auto mt-14 max-w-3xl rounded-2xl border border-border bg-card/50 p-8 lg:p-10">
+          <div className="flex items-center gap-3 mb-8">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <MapPin className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-foreground">Base a Dakar, Senegal</p>
+              <p className="text-xs text-muted-foreground">Disponible en remote et sur site</p>
+            </div>
+          </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-          {LINKS.map((link) => (
+          <div className="flex flex-col gap-3">
+            {LINKS.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noopener noreferrer" : undefined}
+                className="group flex items-center justify-between rounded-xl border border-border bg-secondary/30 p-4 transition-all duration-300 hover:border-primary/30 hover:bg-secondary/60"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
+                    <link.icon className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-foreground">{link.label}</p>
+                    <p className="text-xs text-muted-foreground">{link.subtitle}</p>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-muted-foreground transition-all group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            ))}
+          </div>
+
+          <div className="mt-8 flex justify-center">
             <a
-              key={link.label}
-              href={link.href}
-              target={link.external ? "_blank" : undefined}
-              rel={link.external ? "noopener noreferrer" : undefined}
-              className="group flex flex-col items-center gap-3 rounded-xl border border-border/50 bg-background/50 p-6 text-center transition-all duration-300 hover:border-primary/30 hover:bg-card"
+              href="mailto:falloud70@gmail.com"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 text-sm font-medium text-primary-foreground transition-all duration-200 hover:bg-primary/90"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                <link.icon className="h-5 w-5" />
-              </div>
-              <div className="flex flex-col gap-0.5">
-                <span className="text-xs font-medium text-foreground">{link.label}</span>
-                <span className="text-[11px] text-muted-foreground">{link.subtitle}</span>
-              </div>
-              <ArrowUpRight className="h-3.5 w-3.5 text-muted-foreground/40 transition-all group-hover:text-primary group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <Mail className="h-4 w-4" />
+              Discuter maintenant
             </a>
-          ))}
+          </div>
         </div>
 
-        <footer className="mt-20 border-t border-border pt-8 flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
+        <footer className="mt-20 flex flex-col items-center gap-3 text-center">
+          <div className="flex items-center gap-2">
+            <div className="flex h-6 w-6 items-center justify-center rounded-md bg-primary text-primary-foreground text-xs font-bold">
+              FD
+            </div>
+            <span className="text-sm font-medium text-foreground">Fallou DIAW</span>
+          </div>
           <p className="text-xs text-muted-foreground">
-            {"Concu et developpe par Fallou DIAW"}
-          </p>
-          <p className="text-xs text-muted-foreground/50">
-            2025
+            {"Concu et developpe avec soin. \u00A9 2025"}
           </p>
         </footer>
       </div>
