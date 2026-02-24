@@ -1,12 +1,9 @@
-import { ArrowUpRight } from "lucide-react"
-
 const EXPERIENCES = [
   {
-    period: "03/2025",
-    periodEnd: "Aujourd'hui",
+    period: "03/2025 - Present",
     role: "Data Analyst / Data Engineer",
     company: "ACCEL-TECH",
-    location: "Dakar, Senegal",
+    location: "Dakar",
     tasks: [
       "Centralisation et harmonisation de donnees multi-sources.",
       "Developpement de pipelines automatises pour l'integration et le traitement de donnees.",
@@ -16,11 +13,10 @@ const EXPERIENCES = [
     tags: ["Power BI", "Tableau", "Python", "ETL", "Dash"],
   },
   {
-    period: "07/2023",
-    periodEnd: "02/2025",
+    period: "07/2023 - 02/2025",
     role: "Analyste de donnees",
     company: "Groupe KIRENE",
-    location: "Dakar, Senegal",
+    location: "Dakar",
     tasks: [
       "Gestion et integration de donnees commerciales et clients a grande echelle.",
       "Creation de rapports Power BI pour le suivi des performances marketing et commerciales.",
@@ -30,11 +26,10 @@ const EXPERIENCES = [
     tags: ["Power BI", "KoboToolbox", "SQL", "Excel"],
   },
   {
-    period: "10/2022",
-    periodEnd: "04/2023",
+    period: "10/2022 - 04/2023",
     role: "Analyste de donnees",
     company: "Baamtu Technologies",
-    location: "Dakar, Senegal",
+    location: "Dakar",
     tasks: [
       "Integration et nettoyage de donnees provenant de diverses sources (APIs, fichiers, bases).",
       "Developpement de scripts Python pour automatiser les taches de data wrangling.",
@@ -46,65 +41,59 @@ const EXPERIENCES = [
 
 export function Experience() {
   return (
-    <section id="experience" className="scroll-mt-24 py-16 lg:py-24">
-      <h3 className="text-xs font-medium uppercase tracking-[0.2em] text-primary mb-10 flex items-center gap-4">
-        <span className="hidden lg:inline">02</span>
-        <span className="hidden lg:block h-px w-8 bg-primary/30" />
-        <span>Parcours</span>
-        <span className="flex-1 h-px bg-border lg:hidden" />
-      </h3>
+    <section id="experience" className="scroll-mt-24 px-6 py-24 lg:py-32">
+      <div className="mx-auto max-w-3xl">
+        <div className="flex items-center gap-4 mb-12">
+          <span className="font-mono text-sm text-primary">02</span>
+          <h2 className="text-sm font-medium uppercase tracking-widest text-foreground">
+            Parcours
+          </h2>
+          <div className="h-px flex-1 bg-border" />
+        </div>
 
-      <div className="flex flex-col gap-0">
-        {EXPERIENCES.map((exp, idx) => (
-          <div
-            key={exp.company}
-            className="group relative"
-          >
-            {idx < EXPERIENCES.length - 1 && (
-              <div className="absolute left-[7px] top-[22px] bottom-0 w-px bg-border" />
-            )}
+        <div className="flex flex-col gap-12">
+          {EXPERIENCES.map((exp) => (
+            <div
+              key={exp.company}
+              className="group rounded-xl border border-border/50 bg-card/30 p-6 transition-all duration-300 hover:border-primary/20 hover:bg-card/60 lg:p-8"
+            >
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <h3 className="text-base font-semibold text-foreground group-hover:text-primary transition-colors">
+                    {exp.role}
+                  </h3>
+                  <p className="text-sm text-primary">{exp.company} <span className="text-muted-foreground">/ {exp.location}</span></p>
+                </div>
+                <span className="font-mono text-xs text-muted-foreground shrink-0">
+                  {exp.period}
+                </span>
+              </div>
 
-            <div className="relative flex gap-6 pb-12">
-              <div className="relative z-10 mt-1.5 h-3.5 w-3.5 shrink-0 rounded-full border-2 border-primary bg-background transition-colors group-hover:bg-primary" />
+              <ul className="mt-5 flex flex-col gap-2">
+                {exp.tasks.map((task, i) => (
+                  <li
+                    key={i}
+                    className="flex items-start gap-3 text-sm text-muted-foreground leading-relaxed"
+                  >
+                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary/60" />
+                    {task}
+                  </li>
+                ))}
+              </ul>
 
-              <div className="flex-1 -mt-0.5">
-                <div className="flex items-baseline gap-3 flex-wrap">
-                  <p className="text-xs font-mono text-muted-foreground tracking-wider">
-                    {exp.period} — {exp.periodEnd}
-                  </p>
-                </div>
-                <h4 className="mt-2 text-base font-semibold text-foreground leading-snug group-hover:text-primary transition-colors">
-                  {exp.role}
-                </h4>
-                <div className="flex items-center gap-1.5 mt-1">
-                  <span className="text-sm text-primary font-medium">{exp.company}</span>
-                  <ArrowUpRight className="h-3 w-3 text-primary/50" />
-                  <span className="text-xs text-muted-foreground">{exp.location}</span>
-                </div>
-                <ul className="mt-4 flex flex-col gap-2">
-                  {exp.tasks.map((task, i) => (
-                    <li
-                      key={i}
-                      className="relative pl-4 text-sm text-muted-foreground leading-relaxed before:absolute before:left-0 before:top-[9px] before:h-[3px] before:w-[3px] before:rounded-full before:bg-primary/60"
-                    >
-                      {task}
-                    </li>
-                  ))}
-                </ul>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {exp.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="inline-flex items-center rounded-full border border-primary/20 bg-primary/5 px-3 py-1 text-xs font-medium text-primary"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {exp.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
+                  >
+                    {tag}
+                  </span>
+                ))}
               </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   )
